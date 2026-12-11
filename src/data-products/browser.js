@@ -81,6 +81,11 @@ function displayValue(value) {
   return String(value);
 }
 
+// Thai text inside the English page: mark it lang="th" so screen readers pronounce it right.
+function thaiLang(text) {
+  return /[\u0E00-\u0E7F]/.test(text) ? " lang=\"th\"" : "";
+}
+
 function renderItemPreview(productId, item) {
   if (!item) return "";
   var v = function (value, fallback) {
@@ -176,7 +181,8 @@ async function mountDashboard(root) {
     var items = result.envelope.items.slice(0, 5);
     var rows = items
       .map(function (item) {
-        return "<li>" + escapeHtml(renderItemPreview(result.productId, item)) + "</li>";
+        var preview = renderItemPreview(result.productId, item);
+        return "<li" + thaiLang(preview) + ">" + escapeHtml(preview) + "</li>";
       })
       .join("");
     body.innerHTML =
@@ -276,7 +282,8 @@ async function mountProductPage(productId, root) {
         "<tr>" +
         headers
           .map(function (h) {
-            return "<td>" + escapeHtml(displayValue(item[h])) + "</td>";
+            var cell = displayValue(item[h]);
+            return "<td" + thaiLang(cell) + ">" + escapeHtml(cell) + "</td>";
           })
           .join("") +
         "</tr>"
