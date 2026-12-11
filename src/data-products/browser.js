@@ -83,7 +83,7 @@ function displayValue(value) {
 
 // Thai text inside the English page: mark it lang="th" so screen readers pronounce it right.
 function thaiLang(text) {
-  return /[\u0E00-\u0E7F]/.test(text) ? " lang=\"th\"" : "";
+  return /[\u0E00-\u0E7F]/.test(text) ? ' lang="th"' : "";
 }
 
 function renderItemPreview(productId, item) {
