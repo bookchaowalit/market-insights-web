@@ -400,6 +400,9 @@
     if (typeof value === "object") return JSON.stringify(value);
     return String(value);
   }
+  function thaiLang(text) {
+    return /[\u0E00-\u0E7F]/.test(text) ? ' lang="th"' : "";
+  }
   function renderItemPreview(productId, item) {
     if (!item) return "";
     var v = function(value, fallback) {
@@ -472,7 +475,8 @@
       }
       var items = result.envelope.items.slice(0, 5);
       var rows = items.map(function(item) {
-        return "<li>" + escapeHtml(renderItemPreview(result.productId, item)) + "</li>";
+        var preview = renderItemPreview(result.productId, item);
+        return "<li" + thaiLang(preview) + ">" + escapeHtml(preview) + "</li>";
       }).join("");
       body.innerHTML = "<div class='env' aria-label='Envelope metadata'>source=" + escapeHtml(result.envelope.source) + " \xB7 data_status=" + escapeHtml(String(result.envelope.data_status)) + " \xB7 items=" + result.envelope.items.length + " \xB7 retrieved " + escapeHtml(result.envelope.retrieved_at) + "</div><ul>" + rows + "</ul>" + (result.errorMessage ? "<div class='note' role='note'>" + escapeHtml(result.errorMessage) + "</div>" : "");
     });
@@ -529,7 +533,8 @@
     }).join("");
     var rows = result.envelope.items.map(function(item) {
       return "<tr>" + headers.map(function(h) {
-        return "<td>" + escapeHtml(displayValue(item[h])) + "</td>";
+        var cell = displayValue(item[h]);
+        return "<td" + thaiLang(cell) + ">" + escapeHtml(cell) + "</td>";
       }).join("") + "</tr>";
     }).join("");
     body.innerHTML = envelopeMeta + // Focusable and named so keyboard users can scroll a table wider than the screen.
